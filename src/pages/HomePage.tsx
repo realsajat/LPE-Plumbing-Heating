@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import heatingDetailImg from '../assets/images/heating_detail_1796407698544.jpg';
+import heroEngineerImg from '../assets/images/hero_engineer_1796407697678.jpg';
 import { ResilientImage } from '../components/ResilientImage';
 import type { NavigationHandler, ServiceCategory } from '../types';
 
@@ -202,7 +204,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="lg:col-span-5">
               <div className="rounded-lg overflow-hidden border border-outline-subtle bg-surface-subtle">
                 <ResilientImage
-                  src="/src/assets/images/hero_engineer_1796407697678.jpg"
+                  src={heroEngineerImg}
                   alt="LPE Plumbing & Heating engineer inspecting a modern domestic combi boiler in a Cheltenham home"
                   className="w-full h-72 sm:h-96 lg:h-[420px] object-cover"
                   fallbackIcon="engineering"
@@ -291,7 +293,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="lg:col-span-5">
               <div className="rounded-lg overflow-hidden border border-outline-subtle bg-surface-subtle">
                 <ResilientImage
-                  src="/src/assets/images/heating_detail_1796407698544.jpg"
+                  src={heatingDetailImg}
                   alt="Modern white column radiator and brushed chrome valve installed neatly in a Cheltenham home"
                   className="w-full h-72 sm:h-80 lg:h-[380px] object-cover"
                   fallbackIcon="thermostat"

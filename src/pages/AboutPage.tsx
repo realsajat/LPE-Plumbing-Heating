@@ -1,3 +1,5 @@
+import aboutCopperWorkmanshipImg from '../assets/images/about_copper_workmanship_1796407698862.jpg';
+import aboutTeamVanImg from '../assets/images/about_team_van_1796407698414.jpg';
 import { ResilientImage } from '../components/ResilientImage';
 import type { NavigationHandler } from '../types';
 
@@ -36,7 +38,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <div className="lg:col-span-5">
               <div className="rounded-lg overflow-hidden border border-outline-subtle bg-surface-subtle">
                 <ResilientImage
-                  src="/src/assets/images/about_team_van_1796407698414.jpg"
+                  src={aboutTeamVanImg}
                   alt="LPE Plumbing & Heating local service van on a residential street in Leckhampton, Cheltenham"
                   className="w-full h-72 sm:h-80 lg:h-[380px] object-cover"
                   fallbackIcon="local_shipping"
@@ -113,7 +115,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <div className="lg:col-span-5">
               <div className="rounded-lg overflow-hidden border border-outline-subtle bg-surface-subtle">
                 <ResilientImage
-                  src="/src/assets/images/about_copper_workmanship_1796407698862.jpg"
+                  src={aboutCopperWorkmanshipImg}
                   alt="Precision-fitted copper pipework and brass isolation valves in a Cheltenham home"
                   className="w-full h-72 sm:h-80 lg:h-[360px] object-cover"
                   fallbackIcon="handyman"

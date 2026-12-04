@@ -9,11 +9,20 @@ import { HomePage } from './pages/HomePage';
 import { QuotePage } from './pages/QuotePage';
 import type { LegalDocType, NavigationHandler, PageRoute, QuotePrefill } from './types';
 
+const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const BASE_PREFIX = BASE_URL.replace(/\/+$/, '');
+
 function parseRouteFromLocation(): PageRoute {
-  const path = window.location.pathname.toLowerCase();
-  if (path === '/about' || path.startsWith('/about/')) return 'about';
-  if (path === '/contact' || path.startsWith('/contact/')) return 'contact';
-  if (path === '/quote' || path.startsWith('/quote/')) return 'quote';
+  let path = window.location.pathname;
+  if (BASE_PREFIX && path.toLowerCase().startsWith(BASE_PREFIX.toLowerCase())) {
+    path = path.slice(BASE_PREFIX.length) || '/';
+  }
+  const normalized = path.toLowerCase();
+  if (normalized === '/about' || normalized.startsWith('/about/')) return 'about';
+  if (normalized === '/contact' || normalized.startsWith('/contact/')) return 'contact';
+  if (normalized === '/quote' || normalized.startsWith('/quote/')) return 'quote';
   return 'home';
 }
 
@@ -25,10 +34,10 @@ const PAGE_TITLES: Record<PageRoute, string> = {
 };
 
 const ROUTE_PATHS: Record<PageRoute, string> = {
-  home: '/',
-  about: '/about',
-  contact: '/contact',
-  quote: '/quote',
+  home: BASE_URL,
+  about: `${BASE_URL}about`,
+  contact: `${BASE_URL}contact`,
+  quote: `${BASE_URL}quote`,
 };
 
 export default function App() {

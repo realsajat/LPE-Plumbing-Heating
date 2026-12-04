@@ -6,6 +6,10 @@ interface FooterProps {
   hasStickyMobileBar?: boolean;
 }
 
+const BASE = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
 export function Footer({ onNavigate, onOpenLegal, hasStickyMobileBar = true }: FooterProps) {
   return (
     <footer
@@ -42,7 +46,7 @@ export function Footer({ onNavigate, onOpenLegal, hasStickyMobileBar = true }: F
           <div className="flex flex-col gap-2.5">
             <h3 className="font-title text-title-md text-on-primary">Services</h3>
             <a
-              href="/#service-plumbing"
+              href={`${BASE}#service-plumbing`}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('home', { hash: 'service-plumbing' });
@@ -52,7 +56,7 @@ export function Footer({ onNavigate, onOpenLegal, hasStickyMobileBar = true }: F
               Plumbing Repairs
             </a>
             <a
-              href="/#service-heating"
+              href={`${BASE}#service-heating`}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('home', { hash: 'service-heating' });
@@ -62,7 +66,7 @@ export function Footer({ onNavigate, onOpenLegal, hasStickyMobileBar = true }: F
               Central Heating
             </a>
             <a
-              href="/#service-boilers"
+              href={`${BASE}#service-boilers`}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('home', { hash: 'service-boilers' });
@@ -72,7 +76,7 @@ export function Footer({ onNavigate, onOpenLegal, hasStickyMobileBar = true }: F
               Boiler Services
             </a>
             <a
-              href="/quote"
+              href={`${BASE}quote`}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('quote');

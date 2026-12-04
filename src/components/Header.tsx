@@ -6,6 +6,10 @@ interface HeaderProps {
   onNavigate: NavigationHandler;
 }
 
+const BASE = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
 export function Header({ currentRoute, onNavigate }: HeaderProps) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -67,7 +71,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
         {/* Desktop Navigation */}
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
           <a
-            href="/"
+            href={BASE}
             aria-current={currentRoute === 'home' ? 'page' : undefined}
             onClick={(e) => {
               e.preventDefault();
@@ -108,7 +112,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                 className="absolute left-0 top-full mt-3 w-64 bg-surface-card border border-outline-subtle rounded-md shadow-lg p-2 z-50"
               >
                 <a
-                  href="/#services"
+                  href={`${BASE}#services`}
                   onClick={(e) => {
                     e.preventDefault();
                     handleLinkClick('home', 'services');
@@ -118,7 +122,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                   All Services Overview
                 </a>
                 <a
-                  href="/#service-plumbing"
+                  href={`${BASE}#service-plumbing`}
                   onClick={(e) => {
                     e.preventDefault();
                     handleLinkClick('home', 'service-plumbing');
@@ -128,7 +132,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                   Plumbing Repairs &amp; Installations
                 </a>
                 <a
-                  href="/#service-heating"
+                  href={`${BASE}#service-heating`}
                   onClick={(e) => {
                     e.preventDefault();
                     handleLinkClick('home', 'service-heating');
@@ -138,7 +142,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                   Central Heating
                 </a>
                 <a
-                  href="/#service-boilers"
+                  href={`${BASE}#service-boilers`}
                   onClick={(e) => {
                     e.preventDefault();
                     handleLinkClick('home', 'service-boilers');
@@ -152,7 +156,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
           </div>
 
           <a
-            href="/about"
+            href={`${BASE}about`}
             aria-current={currentRoute === 'about' ? 'page' : undefined}
             onClick={(e) => {
               e.preventDefault();
@@ -166,7 +170,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
           </a>
 
           <a
-            href="/#reviews"
+            href={`${BASE}#reviews`}
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick('home', 'reviews');
@@ -177,7 +181,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
           </a>
 
           <a
-            href="/#areas"
+            href={`${BASE}#areas`}
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick('home', 'areas');
@@ -188,7 +192,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
           </a>
 
           <a
-            href="/contact"
+            href={`${BASE}contact`}
             aria-current={currentRoute === 'contact' ? 'page' : undefined}
             onClick={(e) => {
               e.preventDefault();
@@ -247,7 +251,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
             <a
-              href="/"
+              href={BASE}
               aria-current={currentRoute === 'home' ? 'page' : undefined}
               onClick={(e) => {
                 e.preventDefault();
@@ -262,7 +266,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               Home
             </a>
             <a
-              href="/#services"
+              href={`${BASE}#services`}
               onClick={(e) => {
                 e.preventDefault();
                 handleLinkClick('home', 'services');
@@ -272,7 +276,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               Services
             </a>
             <a
-              href="/about"
+              href={`${BASE}about`}
               aria-current={currentRoute === 'about' ? 'page' : undefined}
               onClick={(e) => {
                 e.preventDefault();
@@ -287,7 +291,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               About LPE
             </a>
             <a
-              href="/#reviews"
+              href={`${BASE}#reviews`}
               onClick={(e) => {
                 e.preventDefault();
                 handleLinkClick('home', 'reviews');
@@ -297,7 +301,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               Reviews
             </a>
             <a
-              href="/#areas"
+              href={`${BASE}#areas`}
               onClick={(e) => {
                 e.preventDefault();
                 handleLinkClick('home', 'areas');
@@ -307,7 +311,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               Service Areas
             </a>
             <a
-              href="/contact"
+              href={`${BASE}contact`}
               aria-current={currentRoute === 'contact' ? 'page' : undefined}
               onClick={(e) => {
                 e.preventDefault();
