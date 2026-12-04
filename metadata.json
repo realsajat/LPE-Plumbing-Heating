@@ -1,0 +1,6 @@
+{
+  "name": "LPE Plumbing & Heating",
+  "description": "Reliable plumbing and central heating services in Leckhampton and Cheltenham. Local plumber and heating engineer for repairs, installations, boiler servicing, and online quote requests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
